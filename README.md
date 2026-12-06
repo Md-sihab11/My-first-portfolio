@@ -162,4 +162,8 @@ portfolio/
 
 ---
 
+<<<<<<< HEAD
 Built with ❤️ by [Sihab Sharar](https://github.com/Md-sihab11)
+=======
+Built with ❤️ by [Sihab Sharar](https://github.com/Md-sihab11)
+>>>>>>> a347ecbfb9bfa95b9db680de3e663782a7ee1a27

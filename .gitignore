@@ -26,10 +26,18 @@ yarn-error.log*
 # local env files
 .env*.local
 .env
+<<<<<<< HEAD
+=======
+.env.example
+>>>>>>> a347ecbfb9bfa95b9db680de3e663782a7ee1a27
 
 # vercel
 .vercel
 
 # typescript
 *.tsbuildinfo
+<<<<<<< HEAD
 next-env.d.ts
+=======
+next-env.d.ts
+>>>>>>> a347ecbfb9bfa95b9db680de3e663782a7ee1a27

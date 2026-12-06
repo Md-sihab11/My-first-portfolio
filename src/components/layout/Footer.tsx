@@ -89,7 +89,11 @@ export function Footer() {
             © {currentYear} {siteConfig.wordmark}. All rights reserved.
           </p>
           <p className="flex items-center gap-1.5">
+<<<<<<< HEAD
             Designed with <span className="text-accent">#38BDF8</span> editorial aesthetics
+=======
+            Designed with <span className="text-accent">#FF7A2E</span> editorial aesthetics
+>>>>>>> a347ecbfb9bfa95b9db680de3e663782a7ee1a27
           </p>
         </div>
       </Container>

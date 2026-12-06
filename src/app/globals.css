@@ -2,6 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
+<<<<<<< HEAD
 /* Shared blue-neon palette — identical to the Hero section (applies in both themes) */
 :root,
 .dark {
@@ -31,6 +32,34 @@
 
   --destructive: 239 68 68;        /* #ef4444 */
   --destructive-foreground: 4 9 18; /* #040912 */
+=======
+:root {
+  /* Dark theme tokens matching Hero section — deep brown-black with orange/amber accents */
+  --background: 4 3 2;
+  --surface: 18 14 10;
+  --surface-muted: 13 10 7;
+  --surface-elevated: 29 22 16;
+
+  --text-primary: 255 248 240;
+  --text-muted: 217 173 138;
+
+  --text-secondary: 210 155 110;
+  --text-secondary-muted: 168 125 85;
+
+  --accent: 255 122 46;
+  --accent-hover: 255 143 69;
+  --accent-solid: 240 96 31;
+  --accent-solid-hover: 255 122 46;
+  --accent-subtle: 45 25 10;
+  --accent-text: 36 16 10;
+
+  --border: 75 50 30;
+  --border-subtle: 55 38 20;
+  --border-highlight: 120 78 45;
+
+  --destructive: 245 118 128;
+  --destructive-foreground: 4 3 2;
+>>>>>>> a347ecbfb9bfa95b9db680de3e663782a7ee1a27
 }
 
 html {
