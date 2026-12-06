@@ -1,0 +1,71 @@
+import { Resource } from "@/types/resource";
+
+export const resources: Resource[] = [
+  {
+    id: "operating-system-concepts-9th",
+    title: "Operating System Concepts (9th Edition)",
+    description:
+      "A comprehensive textbook by Abraham Silberschatz, Peter B. Galvin, and Greg Gagne covering operating system fundamentals, processes, threads, CPU scheduling, synchronization, memory management, virtual memory, file systems, storage management, I/O systems, protection, security, and Linux and Windows case studies.",
+    category: "Books",
+    fileUrl: "/resources/operating-system-concepts-9th.pdf",
+    fileSize: "Actual PDF size",
+    format: "PDF",
+    updatedAt: "2026-11-07",
+    tags: [
+      "Operating System",
+      "Abraham Silberschatz",
+      "9th Edition",
+      "Computer Science",
+      "Process Management",
+      "CPU Scheduling",
+      "Memory Management",
+      "Virtual Memory",
+      "File Systems",
+      "Linux",
+      "Windows",
+      "Textbook",
+    ],
+  },
+  {
+    id: "information-management-systems",
+    title: "Information Management Systems",
+    description:
+      "A comprehensive textbook by Raymond McLeod Jr. covering information systems, business processes, management decision-making, information technology, system development, and the role of information systems in modern organizations.",
+    category: "Books",
+    fileUrl: "/resources/management-information-systems.pdf",
+    fileSize: "Actual PDF size",
+    format: "PDF",
+    updatedAt: "2026-11-07",
+    tags: [
+      "Management Information Systems",
+      "MIS",
+      "Raymond McLeod",
+      "Information Systems",
+      "Business Management",
+      "Decision Making",
+      "Information Technology",
+      "System Development",
+    ],
+  },
+  {
+    id: "90-days-codeforces-plan",
+    title: "90 Days Codeforces Plan",
+    description:
+      "A structured 90-day competitive programming roadmap designed to improve problem-solving skills, strengthen data structures and algorithms, master common problem-solving patterns, and prepare for Codeforces contests through consistent daily practice.",
+    category: "Competitive Programming",
+    fileUrl: "/resources/90-days-codeforces-plan.pdf",
+    fileSize: "Actual PDF size",
+    format: "PDF",
+    updatedAt: "2026-11-07",
+    tags: [
+      "Codeforces",
+      "90-Day Plan",
+      "Competitive Programming",
+      "DSA",
+      "Problem Solving",
+      "Algorithms",
+      "Data Structures",
+      "Contest Preparation",
+    ],
+  },
+];

@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Shared blue-neon palette — identical to the Hero section (applies in both themes) */
+:root,
+.dark {
+  /* Deep navy-black background matching Hero */
+  --background: 4 9 18;            /* #040912 */
+  --surface: 11 28 51;             /* #0b1c33 */
+  --surface-muted: 7 20 38;        /* #071426 */
+  --surface-elevated: 18 51 92;    /* #12335c */
+
+  --text-primary: 242 248 255;     /* #f2f8ff */
+  --text-muted: 124 146 173;       /* #7c92ad */
+
+  --text-secondary: 169 188 212;   /* #a9bcd4 */
+  --text-secondary-muted: 124 146 173; /* #7c92ad */
+
+  /* Electric blue + cyan accents matching Hero */
+  --accent: 56 189 248;            /* #38bdf8 */
+  --accent-hover: 125 211 252;     /* #7dd3fc */
+  --accent-solid: 59 155 255;      /* #3b9bff */
+  --accent-solid-hover: 21 101 232; /* #1565e8 */
+  --accent-subtle: 14 42 77;       /* #0e2a4d */
+  --accent-text: 3 16 36;          /* #031024 */
+
+  --border: 28 51 92;              /* #1c335c */
+  --border-subtle: 16 30 52;       /* #10203a */
+  --border-highlight: 42 72 112;   /* #2a4870 */
+
+  --destructive: 239 68 68;        /* #ef4444 */
+  --destructive-foreground: 4 9 18; /* #040912 */
+}
+
+html {
+  background-color: rgb(var(--background));
+  color: rgb(var(--text-primary));
+  scroll-behavior: smooth;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+body {
+  background-color: rgb(var(--background));
+  color: rgb(var(--text-primary));
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgb(var(--accent));
+  color: rgb(var(--accent-text));
+}
+
+/* Custom minimal scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--border));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--border-highlight));
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes tech-float {
+
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -7px;
+  }
+}
+
+.animate-tech-float {
+  animation: tech-float 3s ease-in-out infinite;
+}
+
+/* Faint blueprint grid behind the tech-stack cards. */
+.tech-grid {
+  background-image:
+    linear-gradient(to right, rgb(var(--border) / 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--border) / 0.16) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 72% 68% at 50% 42%,
+    black 18%,
+    transparent 78%
+  );
+  mask-image: radial-gradient(
+    ellipse 72% 68% at 50% 42%,
+    black 18%,
+    transparent 78%
+  );
+}
+
