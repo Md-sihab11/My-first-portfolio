@@ -38,6 +38,8 @@ html {
   color: rgb(var(--text-primary));
   scroll-behavior: smooth;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  /* No horizontal scrolling on any device; `clip` preserves sticky/fixed. */
+  overflow-x: clip;
 }
 
 body {
@@ -46,6 +48,14 @@ body {
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+/* Never let media overflow its container on small screens. */
+img,
+svg,
+video {
+  max-width: 100%;
 }
 
 ::selection {
