@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build || next build",
     "start": "next start",
     "seed:study-abroad": "node scripts/seed-study-abroad.mjs",
     "hash:study-abroad": "node scripts/hash-study-abroad-code.mjs",

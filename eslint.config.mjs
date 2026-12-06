@@ -13,8 +13,4 @@ const eslintConfig = [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
 ];
 
-<<<<<<< HEAD
 export default eslintConfig;
-=======
-export default eslintConfig;
->>>>>>> a347ecbfb9bfa95b9db680de3e663782a7ee1a27

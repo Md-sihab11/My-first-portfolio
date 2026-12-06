@@ -9,10 +9,7 @@ import { Container } from "@/components/ui/Container";
 export function FeaturedProjects() {
   const primaryFeatured = projects.find((p) => p.slug === "bazar-dor") || projects[0];
   const secondaryProjects = projects.filter((p) => p.slug !== primaryFeatured.slug).slice(0, 2);
-<<<<<<< HEAD
   const featuredProjects = [primaryFeatured, ...secondaryProjects];
-=======
->>>>>>> a347ecbfb9bfa95b9db680de3e663782a7ee1a27
 
   return (
     <section className="py-20 border-t border-border/60">
@@ -33,28 +30,12 @@ export function FeaturedProjects() {
           </Link>
         </div>
 
-<<<<<<< HEAD
         {/* Uniform medium-size project cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {featuredProjects.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
         </div>
-=======
-        {/* Primary Case Study */}
-        <div className="mb-12">
-          <ProjectCard project={primaryFeatured} featuredLayout />
-        </div>
-
-        {/* Secondary Featured Row */}
-        {secondaryProjects.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {secondaryProjects.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
-            ))}
-          </div>
-        )}
->>>>>>> a347ecbfb9bfa95b9db680de3e663782a7ee1a27
       </Container>
     </section>
   );

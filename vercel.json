@@ -3,8 +3,4 @@
   "buildCommand": "npm run build",
   "outputDirectory": ".next",
   "devCommand": "npm run dev"
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> a347ecbfb9bfa95b9db680de3e663782a7ee1a27

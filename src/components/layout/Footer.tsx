@@ -30,7 +30,7 @@ export function Footer() {
             <div className="pt-2">
               <span className="inline-flex items-center gap-2 text-xs font-mono text-secondary-muted">
                 <span className="w-2 h-2 rounded-full bg-accent/80" />
-                Available for internships & junior developer roles
+                Available for internships &amp; junior developer roles
               </span>
             </div>
           </div>
@@ -86,14 +86,10 @@ export function Footer() {
         {/* Bottom Bar */}
         <div className="mt-12 pt-8 border-t border-border/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-secondary-muted font-mono">
           <p>
-            © {currentYear} {siteConfig.wordmark}. All rights reserved.
+            &copy; {currentYear} {siteConfig.wordmark}. All rights reserved.
           </p>
           <p className="flex items-center gap-1.5">
-<<<<<<< HEAD
             Designed with <span className="text-accent">#38BDF8</span> editorial aesthetics
-=======
-            Designed with <span className="text-accent">#FF7A2E</span> editorial aesthetics
->>>>>>> a347ecbfb9bfa95b9db680de3e663782a7ee1a27
           </p>
         </div>
       </Container>
