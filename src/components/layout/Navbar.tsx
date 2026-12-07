@@ -104,7 +104,7 @@ export function Navbar() {
           <Link
             href="/search"
             aria-label="Search site resources, projects, and articles"
-            className="hidden h-10 min-h-[40px] w-10 min-w-[40px] items-center justify-center rounded-full border border-transparent bg-transparent text-secondary transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:flex"
+            className="flex h-10 min-h-[40px] w-10 min-w-[40px] items-center justify-center rounded-full border border-transparent bg-transparent text-secondary transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <Search className="h-4 w-4" />
           </Link>
