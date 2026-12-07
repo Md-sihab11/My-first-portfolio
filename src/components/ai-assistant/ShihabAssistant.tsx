@@ -8,6 +8,8 @@ import { MAX_MESSAGE_LENGTH } from "./types";
 import type { ChatMessageData } from "./types";
 
 const RECENT_MESSAGE_COUNT = 12;
+const LAUNCHER_WELCOME_KEY = "shihab-ai-assistant-welcome-seen";
+const LAUNCHER_WELCOME_DURATION_MS = 8_000;
 
 function createWelcomeMessage(): ChatMessageData {
   return { id: "welcome", role: "assistant", content: assistantWelcomeMessage };
@@ -31,6 +33,7 @@ function isAbortError(error: unknown): boolean {
 export function ShihabAssistant() {
   const [isOpen, setIsOpen] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
+  const [showWelcome, setShowWelcome] = useState(false);
   const [messages, setMessages] = useState<ChatMessageData[]>(() => [
     createWelcomeMessage(),
   ]);
@@ -43,6 +46,29 @@ export function ShihabAssistant() {
 
   useEffect(() => {
     return () => abortControllerRef.current?.abort();
+  }, []);
+
+  useEffect(() => {
+    let dismissTimer: number | undefined;
+
+    try {
+      if (window.sessionStorage.getItem(LAUNCHER_WELCOME_KEY) === "true") {
+        return;
+      }
+      window.sessionStorage.setItem(LAUNCHER_WELCOME_KEY, "true");
+    } catch {
+      // The welcome remains available for this mounted session if storage is blocked.
+    }
+
+    setShowWelcome(true);
+    dismissTimer = window.setTimeout(
+      () => setShowWelcome(false),
+      LAUNCHER_WELCOME_DURATION_MS
+    );
+
+    return () => {
+      if (dismissTimer !== undefined) window.clearTimeout(dismissTimer);
+    };
   }, []);
 
   const sendMessage = useCallback(
@@ -146,8 +172,14 @@ export function ShihabAssistant() {
   }, []);
 
   function toggleChat() {
+    setShowWelcome(false);
+
     if (isOpen) {
-      closeChat();
+      if (isMinimized) {
+        setIsMinimized(false);
+      } else {
+        closeChat();
+      }
     } else {
       setIsOpen(true);
       setIsMinimized(false);
@@ -160,6 +192,7 @@ export function ShihabAssistant() {
       <FloatingChatButton
         ref={launcherRef}
         isOpen={isOpen}
+        showWelcome={showWelcome}
         onClick={toggleChat}
       />
       <ChatWindow
