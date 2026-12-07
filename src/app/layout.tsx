@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono, Geist } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ThemeProvider } from "@/providers/ThemeProvider";
+import { ShihabAssistant } from "@/components/ai-assistant/ShihabAssistant";
 import { siteConfig } from "@/data/site";
 import "./globals.css";
 import { cn } from "@/lib/utils";
@@ -94,6 +95,7 @@ export default function RootLayout({
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />
+          <ShihabAssistant />
         </ThemeProvider>
       </body>
     </html>

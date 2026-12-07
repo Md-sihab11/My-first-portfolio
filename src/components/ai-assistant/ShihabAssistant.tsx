@@ -1,0 +1,180 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { assistantWelcomeMessage } from "@/data/assistant-knowledge";
+import { ChatWindow } from "./ChatWindow";
+import { FloatingChatButton } from "./FloatingChatButton";
+import { MAX_MESSAGE_LENGTH } from "./types";
+import type { ChatMessageData } from "./types";
+
+const RECENT_MESSAGE_COUNT = 12;
+
+function createWelcomeMessage(): ChatMessageData {
+  return { id: "welcome", role: "assistant", content: assistantWelcomeMessage };
+}
+
+function createMessage(role: ChatMessageData["role"], content: string): ChatMessageData {
+  return {
+    id:
+      typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+        ? crypto.randomUUID()
+        : `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+    role,
+    content,
+  };
+}
+
+function isAbortError(error: unknown): boolean {
+  return error instanceof Error && error.name === "AbortError";
+}
+
+export function ShihabAssistant() {
+  const [isOpen, setIsOpen] = useState(false);
+  const [isMinimized, setIsMinimized] = useState(false);
+  const [messages, setMessages] = useState<ChatMessageData[]>(() => [
+    createWelcomeMessage(),
+  ]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const launcherRef = useRef<HTMLButtonElement>(null);
+  const abortControllerRef = useRef<AbortController | null>(null);
+  const requestInFlightRef = useRef(false);
+
+  useEffect(() => {
+    return () => abortControllerRef.current?.abort();
+  }, []);
+
+  const sendMessage = useCallback(
+    async (rawContent: string) => {
+      const content = rawContent.trim();
+      if (!content || requestInFlightRef.current) return;
+
+      if (content.length > MAX_MESSAGE_LENGTH) {
+        setError(`Please keep your message to ${MAX_MESSAGE_LENGTH} characters or fewer.`);
+        return;
+      }
+
+      setError(null);
+      setIsMinimized(false);
+
+      const userMessage = createMessage("user", content);
+      const requestMessages = [...messages, userMessage]
+        .map(({ role, content: messageContent }) => ({
+          role,
+          content: messageContent,
+        }))
+        .slice(-RECENT_MESSAGE_COUNT);
+
+      setMessages((current) => [...current, userMessage]);
+      requestInFlightRef.current = true;
+      setIsLoading(true);
+
+      const controller = new AbortController();
+      abortControllerRef.current = controller;
+
+      try {
+        const response = await fetch("/api/portfolio-chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ messages: requestMessages }),
+          signal: controller.signal,
+        });
+
+        const payload: unknown = await response.json().catch(() => null);
+        if (controller.signal.aborted) return;
+
+        const responseError =
+          typeof payload === "object" &&
+          payload !== null &&
+          "error" in payload &&
+          typeof payload.error === "string"
+            ? payload.error
+            : null;
+
+        if (!response.ok) {
+          throw new Error(responseError || "Shihab couldn't respond right now.");
+        }
+
+        const reply =
+          typeof payload === "object" &&
+          payload !== null &&
+          "reply" in payload &&
+          typeof payload.reply === "string"
+            ? payload.reply.trim()
+            : "";
+
+        if (!reply) throw new Error("Shihab returned an empty response.");
+
+        setMessages((current) => [
+          ...current,
+          createMessage("assistant", reply),
+        ]);
+      } catch (caughtError) {
+        if (controller.signal.aborted || isAbortError(caughtError)) return;
+        if (controller.signal.aborted) return;
+        setError(
+          caughtError instanceof Error && caughtError.message
+            ? caughtError.message
+            : "Shihab couldn't respond right now. Please try again."
+        );
+      } finally {
+        if (abortControllerRef.current === controller) {
+          abortControllerRef.current = null;
+        }
+        requestInFlightRef.current = false;
+        setIsLoading(false);
+      }
+    },
+    [messages]
+  );
+
+  const clearConversation = useCallback(() => {
+    abortControllerRef.current?.abort();
+    abortControllerRef.current = null;
+    requestInFlightRef.current = false;
+    setMessages([createWelcomeMessage()]);
+    setIsLoading(false);
+    setError(null);
+    setIsMinimized(false);
+  }, []);
+
+  const closeChat = useCallback(() => {
+    setIsOpen(false);
+    setIsMinimized(false);
+    launcherRef.current?.focus();
+  }, []);
+
+  function toggleChat() {
+    if (isOpen) {
+      closeChat();
+    } else {
+      setIsOpen(true);
+      setIsMinimized(false);
+      setError(null);
+    }
+  }
+
+  return (
+    <>
+      <FloatingChatButton
+        ref={launcherRef}
+        isOpen={isOpen}
+        onClick={toggleChat}
+      />
+      <ChatWindow
+        isOpen={isOpen}
+        isMinimized={isMinimized}
+        messages={messages}
+        isLoading={isLoading}
+        error={error}
+        onSend={(message) => {
+          void sendMessage(message);
+        }}
+        onClear={clearConversation}
+        onMinimize={() => setIsMinimized((current) => !current)}
+        onClose={closeChat}
+      />
+    </>
+  );
+}

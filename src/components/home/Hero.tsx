@@ -14,6 +14,7 @@ const heroStyles = `
 @keyframes heroNeon{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.07)}}
 @keyframes heroStreak{0%,100%{opacity:.4}50%{opacity:.85}}
 @keyframes heroFadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes heroGridDrift{from{background-position:0 0,0 0}to{background-position:64px 64px,64px 64px}}
 .hero-neon{transform-origin:80% 40%;animation:heroNeon 6s ease-in-out infinite}
 .hero-streak{animation:heroStreak 8s ease-in-out infinite}
 .hero-content{animation:heroFadeUp .9s cubic-bezier(.22,.68,.35,1) both}
@@ -22,11 +23,13 @@ const heroStyles = `
   background-image:linear-gradient(to right,rgba(56,189,248,.08) 1px,transparent 1px),
                    linear-gradient(to bottom,rgba(56,189,248,.08) 1px,transparent 1px);
   background-size:64px 64px;
+  background-position:0 0,0 0;
+  animation:heroGridDrift 16s linear infinite;
   -webkit-mask-image:radial-gradient(ellipse 70% 70% at 70% 45%,black 10%,transparent 80%);
   mask-image:radial-gradient(ellipse 70% 70% at 70% 45%,black 10%,transparent 80%);
 }
 @media (prefers-reduced-motion:reduce){
-  .hero-neon,.hero-streak,.hero-content,.hero-portrait{animation:none}
+  .hero-neon,.hero-streak,.hero-content,.hero-portrait,.hero-grid{animation:none}
 }
 `;
 
@@ -34,7 +37,7 @@ export function Hero() {
   const verifiedSocials = getVerifiedSocialLinks();
 
   return (
-    <section className="relative overflow-hidden bg-[#040912] pt-14 pb-20 sm:pt-20 sm:pb-28">
+    <section className="relative overflow-hidden bg-[#040912] pt-12 pb-16 sm:pt-20 sm:pb-28">
       <style dangerouslySetInnerHTML={{ __html: heroStyles }} />
 
       {/* Blue-neon cinematic backdrop */}
@@ -57,9 +60,9 @@ export function Hero() {
       </div>
 
       <Container size="lg" className="relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="grid grid-cols-1 gap-8 sm:gap-10 md:grid-cols-2 md:gap-8 lg:grid-cols-12 lg:gap-12 items-center">
           {/* Left: text content */}
-          <div className="hero-content lg:col-span-8 space-y-8">
+          <div className="hero-content min-w-0 lg:col-span-8 space-y-6 sm:space-y-8 md:space-y-6 lg:space-y-8">
             {/* Status Pill */}
             <Badge
               variant="accent"
@@ -74,24 +77,24 @@ export function Hero() {
 
             {/* Editorial Headline */}
             <div className="space-y-4">
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08]">
+              <h1 className="break-words text-3xl sm:text-4xl lg:text-6xl font-extrabold tracking-tight leading-[1.08]">
                 <span className="text-[#f2f8ff]">Hi, I&apos;m </span>
                 <span className="bg-[linear-gradient(100deg,#ffffff_0%,#a9d8ff_55%,#38bdf8_100%)] bg-clip-text text-transparent">
                   Md Shihab Sharar
                 </span>
               </h1>
-              <p className="pt-2 text-lg sm:text-xl leading-relaxed text-[#a9bcd4] max-w-2xl">
+              <p className="pt-2 text-base sm:text-lg lg:text-xl leading-relaxed text-[#a9bcd4] max-w-2xl">
                 I&apos;m {siteConfig.intro}
               </p>
             </div>
 
             {/* CTAs */}
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <div className="flex flex-wrap items-center gap-3 pt-2 sm:gap-4 md:gap-3 lg:gap-4">
               <Button
                 href="/projects"
                 variant="primary"
                 size="lg"
-                className="bg-[linear-gradient(180deg,#3b9bff_0%,#1565e8_100%)] text-[#031024] shadow-[0_10px_35px_-10px_rgba(59,130,246,0.85)] hover:brightness-110 focus-visible:ring-[#38bdf8]/60"
+                className="w-full sm:w-auto bg-[linear-gradient(180deg,#3b9bff_0%,#1565e8_100%)] text-[#031024] shadow-[0_10px_35px_-10px_rgba(59,130,246,0.85)] hover:brightness-110 focus-visible:ring-[#38bdf8]/60"
               >
                 Explore Projects
                 <ArrowRight className="h-4 w-4" />
@@ -102,7 +105,7 @@ export function Hero() {
                 variant="secondary"
                 size="lg"
                 download="Shihab_Sharar_CV.pdf"
-                className="border-[#38bdf8]/40 bg-[#071426]/70 text-[#d9edff] backdrop-blur-sm hover:border-[#38bdf8]/70 hover:bg-[#0b2240] focus-visible:ring-[#38bdf8]/60"
+                className="w-full sm:w-auto border-[#38bdf8]/40 bg-[#071426]/70 text-[#d9edff] backdrop-blur-sm hover:border-[#38bdf8]/70 hover:bg-[#0b2240] focus-visible:ring-[#38bdf8]/60"
               >
                 <Download className="h-4 w-4" />
                 Download CV
@@ -124,8 +127,8 @@ export function Hero() {
           </div>
 
           {/* Right: orbiting tech stack around the portrait */}
-          <div className="hero-portrait lg:col-span-4">
-            <div className="relative mx-auto w-full max-w-[400px] px-2 py-4">
+          <div className="hero-portrait min-w-0 lg:col-span-4">
+            <div className="relative mx-auto w-full max-w-[320px] px-2 py-4 sm:max-w-[400px]">
               <div className="relative aspect-square w-full">
                 {/* Circular Orbit Ring */}
                 <div className="absolute inset-[7%] rounded-full border border-[#38bdf8]/30 shadow-[0_0_40px_-12px_rgba(56,189,248,0.6)]" />
@@ -178,7 +181,7 @@ export function Hero() {
               </div>
 
               {/* Developer Label */}
-              <p className="mt-10 text-center font-mono text-xs font-medium text-[#7dd3fc]">
+              <p className="mt-8 text-center font-mono text-xs font-medium text-[#7dd3fc] sm:mt-10">
                 MERN Stack Developer
               </p>
             </div>
