@@ -5,7 +5,7 @@ import { assistantKnowledge } from "@/data/assistant-knowledge";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const GEMINI_MODEL = "gemini-3.8-flash";
+const GEMINI_MODEL = "gemini-3.5-flash-lite";
 const MAX_MESSAGE_LENGTH = 2_000;
 const MAX_MESSAGES = 24;
 const RECENT_MESSAGE_COUNT = 12;
