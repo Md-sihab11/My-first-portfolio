@@ -76,7 +76,7 @@ export const FloatingChatButton = forwardRef<
         {!isOpen && (
           <span
             aria-hidden="true"
-            className="shihab-launcher-label pointer-events-none absolute bottom-1 right-full mr-3 hidden items-center gap-1.5 rounded-full border border-accent/30 bg-surface px-3 py-2 text-xs font-semibold text-primary shadow-glow sm:flex"
+            className="shihab-launcher-label absolute bottom-1 right-full mr-3 hidden items-center gap-1.5 rounded-full border border-accent/30 bg-surface px-3 py-2 text-xs font-semibold text-primary shadow-glow sm:flex"
           >
             <span>Ask Shihab</span>
             <span className="rounded-full bg-accent-solid px-1.5 py-0.5 text-[9px] font-bold uppercase leading-none tracking-wide text-accent-text">
