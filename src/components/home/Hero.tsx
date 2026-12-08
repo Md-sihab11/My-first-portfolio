@@ -1,13 +1,15 @@
+"use client";
+
 import React from "react";
 import Image from "next/image";
-import { ArrowRight, Download } from "lucide-react";
+import { ArrowRight, Download, FileText } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { getVerifiedSocialLinks } from "@/data/social-links";
-import { SocialCard } from "@/components/social/SocialCard";
+import { getSocialIcon, SocialCard } from "@/components/social/SocialCard";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { Container } from "@/components/ui/Container";
-import { techIconsData } from "@/data/tech-icons";
+import LanyardBadge from "@/components/home/LanyardBadge";
 
 /* Hero-only keyframes so the neon lighting stays scoped to this section. */
 const heroStyles = `
@@ -33,15 +35,322 @@ const heroStyles = `
 }
 `;
 
+/* ---------- Lanyard back side ---------- */
+
+const lanyardAccent = "#266ce1";
+const lanyardAccentSoft = "#bcdcfb";
+const lanyardInk = "#f2f8ff";
+const lanyardMuted = "#93a9c4";
+const lanyardBorder = "#1c1f26";
+const lanyardFont = "var(--font-sans), system-ui, sans-serif";
+
+function BackCategory({ title, items }: { title: string; items: readonly string[] }) {
+  return (
+    <section
+      style={{
+        marginTop: 3,
+        paddingTop: 3,
+        borderTop: `1px solid ${lanyardBorder}`,
+      }}
+    >
+      <h3
+        style={{
+          margin: "0 0 2px",
+          color: lanyardAccent,
+          fontFamily: lanyardFont,
+          fontSize: 6.5,
+          fontWeight: 700,
+          lineHeight: 1.1,
+          letterSpacing: "0.06em",
+          textTransform: "uppercase",
+        }}
+      >
+        {title}
+      </h3>
+      <ul
+        style={{
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr",
+          columnGap: 4,
+          rowGap: 1.5,
+          margin: 0,
+          padding: 0,
+          listStyle: "none",
+        }}
+      >
+        {items.map((item) => (
+          <li
+            key={item}
+            style={{
+              minWidth: 0,
+              color: lanyardMuted,
+              fontFamily: lanyardFont,
+              fontSize: 6.8,
+              fontWeight: 500,
+              lineHeight: 1.13,
+              letterSpacing: "0.003em",
+              overflowWrap: "anywhere",
+            }}
+          >
+            {item}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function stopLanyardEvent(event: React.SyntheticEvent) {
+  event.stopPropagation();
+}
+
+function Github({ className = "h-2 w-2" }: { className?: string }) {
+  return getSocialIcon("GitHub", className);
+}
+
+function Linkedin({ className = "h-2 w-2" }: { className?: string }) {
+  return getSocialIcon("LinkedIn", className);
+}
+
+function BackLink({
+  href,
+  label,
+  icon,
+  external = false,
+  download = false,
+}: {
+  href: string;
+  label: string;
+  icon: React.ReactNode;
+  external?: boolean;
+  download?: boolean;
+}) {
+  return (
+    <a
+      href={href}
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
+      download={download || undefined}
+      data-lanyard-link
+      aria-label={label}
+      onPointerDown={stopLanyardEvent}
+      onPointerUp={stopLanyardEvent}
+      onPointerCancel={stopLanyardEvent}
+      onClick={stopLanyardEvent}
+      onKeyDown={stopLanyardEvent}
+      style={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 3,
+        minWidth: 0,
+        padding: "3px 2px",
+        border: `1px solid ${lanyardBorder}`,
+        borderRadius: 5,
+        backgroundColor: "rgba(38,108,225,0.055)",
+        color: lanyardAccentSoft,
+        fontFamily: lanyardFont,
+        fontSize: 6.2,
+        fontWeight: 700,
+        lineHeight: 1.08,
+        letterSpacing: "0.025em",
+        textDecoration: "none",
+        textTransform: "uppercase",
+      }}
+    >
+      <span aria-hidden="true" style={{ display: "inline-flex", flexShrink: 0, color: lanyardAccent }}>
+        {icon}
+      </span>
+      <span style={{ minWidth: 0 }}>{label}</span>
+    </a>
+  );
+}
+
+const backTechnologyGroups = [
+  {
+    title: "Programming Languages",
+    items: ["C", "C++", "Java", "JavaScript", "TypeScript", "SQL"],
+  },
+  {
+    title: "Frontend Development",
+    items: [
+      "HTML5",
+      "CSS3",
+      "React.js",
+      "Next.js",
+      "Tailwind CSS",
+      "DaisyUI",
+      "shadcn/ui",
+      "Lucide React",
+      "Sonner",
+      "React Toastify",
+    ],
+  },
+  {
+    title: "Backend Development",
+    items: ["Node.js", "Express.js", "REST APIs"],
+  },
+  {
+    title: "Java Technologies (Fundamentals)",
+    items: ["Spring Boot", "Spring Security", "Spring Data JPA", "Hibernate"],
+  },
+  {
+    title: "Databases",
+    items: ["MongoDB", "MongoDB Atlas", "MySQL"],
+  },
+  {
+    title: "Authentication & Payments",
+    items: ["Better Auth", "JWT", "OAuth 2.0", "Stripe Checkout", "Webhooks"],
+  },
+  {
+    title: "Developer Tools & Platforms",
+    items: [
+      "Git",
+      "GitHub",
+      "VS Code",
+      "IntelliJ IDEA",
+      "Postman",
+      "Swagger",
+      "Vercel",
+      "Render",
+      "ImgBB",
+    ],
+  },
+] as const;
+
+function LanyardBack() {
+  return (
+    <div
+      style={{
+        position: "relative",
+        display: "flex",
+        flexDirection: "column",
+        width: "100%",
+        height: "100%",
+        padding: "8px 9px 7px",
+        backgroundColor: "#0c1015",
+        backgroundImage:
+          "radial-gradient(circle at 50% 0%, rgba(38, 108, 225, 0.13), transparent 42%), linear-gradient(180deg, rgba(255,255,255,0.025), transparent 34%)",
+        color: lanyardMuted,
+        boxShadow: `inset 0 0 0 1px ${lanyardBorder}`,
+        fontFamily: lanyardFont,
+        overflow: "hidden",
+      }}
+    >
+      <header style={{ marginBottom: 3, paddingBottom: 3, borderBottom: `1px solid ${lanyardBorder}` }}>
+        <div
+          style={{
+            color: lanyardAccent,
+            fontSize: 6.2,
+            fontWeight: 700,
+            lineHeight: 1.1,
+            letterSpacing: "0.1em",
+            textTransform: "uppercase",
+          }}
+        >
+          DEVELOPER PROFILE
+        </div>
+        <h2
+          style={{
+            margin: "3px 0 0",
+            color: lanyardInk,
+            fontFamily: lanyardFont,
+            fontSize: 11.5,
+            fontWeight: 800,
+            lineHeight: 1.05,
+            letterSpacing: "0.01em",
+            textTransform: "uppercase",
+          }}
+        >
+          MD SIHAB SHARAR MAZUMDER
+        </h2>
+        <p
+          style={{
+            margin: "3px 0 0",
+            color: lanyardAccentSoft,
+            fontSize: 7.25,
+            fontWeight: 700,
+            lineHeight: 1.12,
+            letterSpacing: "0.055em",
+            textTransform: "uppercase",
+          }}
+        >
+          JUNIOR SOFTWARE ENGINEER
+        </p>
+        <p
+          style={{
+            margin: "2px 0 0",
+            color: lanyardMuted,
+            fontSize: 6.4,
+            fontWeight: 500,
+            lineHeight: 1.12,
+            letterSpacing: "0.045em",
+            textTransform: "uppercase",
+          }}
+        >
+          DHAKA, BANGLADESH
+        </p>
+      </header>
+
+      <div style={{ minHeight: 0 }}>
+        {backTechnologyGroups.map((group) => (
+          <BackCategory key={group.title} title={group.title} items={group.items} />
+        ))}
+      </div>
+
+      <nav
+        aria-label="Professional links"
+        style={{
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr 1fr",
+          gap: 3,
+          marginTop: 4,
+          paddingTop: 4,
+          borderTop: `1px solid ${lanyardBorder}`,
+        }}
+      >
+        <BackLink
+          href="https://github.com/Md-sihab11"
+          label="GitHub"
+          icon={<Github className="h-3 w-3" />}
+          external
+        />
+        <BackLink
+          href="https://www.linkedin.com/in/mdsihab-sharar/"
+          label="LinkedIn"
+          icon={<Linkedin className="h-3 w-3" />}
+          external
+        />
+        <BackLink href={siteConfig.resumeUrl} label="CV / Resume" icon={<FileText className="h-3 w-3" />} download />
+      </nav>
+    </div>
+  );
+}
+
+function LanyardFront() {
+  return (
+    <div className="relative h-full w-full">
+      <Image
+        src="/images/profile/cardimg.png"
+        alt="MD SIHAB SHARAR MAZUMDER developer ID card"
+        fill
+        priority
+        sizes="280px"
+        className="object-cover"
+      />
+    </div>
+  );
+}
+
 export function Hero() {
   const verifiedSocials = getVerifiedSocialLinks();
 
   return (
-    <section className="relative overflow-hidden bg-[#040912] pt-12 pb-16 sm:pt-20 sm:pb-28">
+    <section className="relative overflow-visible bg-[#040912] pt-12 pb-16 sm:pt-20 sm:pb-28 md:min-h-[832px]">
       <style dangerouslySetInnerHTML={{ __html: heroStyles }} />
 
       {/* Blue-neon cinematic backdrop */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute inset-0 bg-[linear-gradient(160deg,#040912_0%,#071426_45%,#0a1b34_100%)]" />
 
         {/* Electric blue light behind the portrait */}
@@ -59,10 +368,10 @@ export function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-36 bg-[linear-gradient(to_top,rgba(4,9,18,0.95),transparent)]" />
       </div>
 
-      <Container size="lg" className="relative z-10">
+      <Container size="lg" className="relative">
         <div className="grid grid-cols-1 gap-8 sm:gap-10 md:grid-cols-2 md:gap-8 lg:grid-cols-12 lg:gap-12 items-center">
           {/* Left: text content */}
-          <div className="hero-content min-w-0 lg:col-span-8 space-y-6 sm:space-y-8 md:space-y-6 lg:space-y-8">
+          <div className="hero-content min-w-0 lg:col-span-7 space-y-6 sm:space-y-8 md:space-y-6 lg:space-y-8">
             {/* Status Pill */}
             <Badge
               variant="accent"
@@ -126,65 +435,19 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Right: orbiting tech stack around the portrait */}
-          <div className="hero-portrait min-w-0 lg:col-span-4">
-            <div className="relative mx-auto w-full max-w-[320px] px-2 py-4 sm:max-w-[400px]">
-              <div className="relative aspect-square w-full">
-                {/* Circular Orbit Ring */}
-                <div className="absolute inset-[7%] rounded-full border border-[#38bdf8]/30 shadow-[0_0_40px_-12px_rgba(56,189,248,0.6)]" />
-
-                {/* Animated tech stack with external image icons */}
-                {techIconsData.map((tech, index, arr) => {
-                  const angle = (index * 360) / arr.length;
-
-                  return (
-                    <div
-                      key={tech.name}
-                      title={tech.name}
-                      className="pointer-events-none absolute inset-0"
-                      style={{ transform: `rotate(${angle}deg)` }}
-                    >
-                      <div className="absolute left-1/2 top-[3%] -translate-x-1/2 -translate-y-1/2">
-                        <div
-                          className="animate-tech-float flex h-10 w-10 items-center justify-center rounded-full border border-[#38bdf8]/25 bg-[#0a1930]/95 shadow-[0_0_20px_-8px_rgba(56,189,248,0.7)] transition-transform duration-300 hover:scale-110 sm:h-12 sm:w-12"
-                          style={{
-                            animationDelay: `${index * -0.25}s`,
-                            transform: `rotate(${-angle}deg)`,
-                          }}
-                        >
-                          <div className="relative h-6 w-6 sm:h-7 sm:w-7">
-                            <Image
-                              src={tech.iconUrl}
-                              alt={tech.name}
-                              fill
-                              sizes="48px"
-                              className="object-contain"
-                            />
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
-
-                {/* Center profile photo */}
-                <div className="absolute left-1/2 top-1/2 h-[74%] w-[74%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full border-4 border-[#38bdf8]/70 bg-[#071426] shadow-[0_0_50px_-12px_rgba(56,189,248,0.8)]">
-                  <Image
-                    src="/images/profile/sh.png"
-                    alt="Picture of Md Sihab Sharar"
-                    fill
-                    priority
-                    sizes="(max-width: 768px) 62vw, 248px"
-                    className="object-cover object-center"
-                  />
-                </div>
-              </div>
-
-              {/* Developer Label */}
-              <p className="mt-8 text-center font-mono text-xs font-medium text-[#7dd3fc] sm:mt-10">
-                MERN Stack Developer
-              </p>
-            </div>
+          {/* Right: interactive lanyard ID card hanging from the navbar area */}
+          <div className="hero-portrait relative mx-auto h-[640px] w-full max-w-[360px] min-w-0 md:mx-0 md:max-w-none lg:col-span-5 md:-mt-20 md:self-start">
+            <LanyardBadge
+              front={<LanyardFront />}
+              back={<LanyardBack />}
+              cardWidth={280}
+              flipButton={false}
+              height="640px"
+              className="h-full w-full"
+              canvasExtraHeight={600}
+              canvasBleedX={320}
+              canvasBleedLeftX={800}
+            />
           </div>
         </div>
       </Container>
