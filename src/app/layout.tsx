@@ -3,8 +3,10 @@ import { Inter, JetBrains_Mono, Geist } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ThemeProvider } from "@/providers/ThemeProvider";
+import { SmoothScrollProvider } from "@/providers/SmoothScrollProvider";
 import { ShihabAssistant } from "@/components/ai-assistant/ShihabAssistant";
 import { siteConfig } from "@/data/site";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
@@ -92,10 +94,12 @@ export default function RootLayout({
         className="min-h-screen bg-background text-primary font-sans antialiased flex flex-col selection:bg-accent selection:text-accent-text"
       >
         <ThemeProvider>
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <Footer />
-          <ShihabAssistant />
+          <SmoothScrollProvider>
+            <Navbar />
+            <main className="flex-1">{children}</main>
+            <Footer />
+            <ShihabAssistant />
+          </SmoothScrollProvider>
         </ThemeProvider>
       </body>
     </html>
